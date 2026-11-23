@@ -11,10 +11,13 @@ App para medir el ejercicio que haces, ver qué músculos trabajas y recibir ret
 | Sección | Qué hace |
 |---|---|
 | **Hoy** | Día y fase del ciclo (menstrual, folicular, ovulatoria, lútea) con intensidad sugerida; ritmo diario para hombres; check-in de energía y sueño → recomendación del día; mapa de calor de músculos trabajados en la semana. |
-| **Músculos** | Biblioteca de ejercicios con mapa muscular (frente/espalda), músculos principales y de apoyo, técnica, errores comunes y consejos según tu perfil. |
+| **Músculos** | Biblioteca de 31 ejercicios (con filtro de los que puedes hacer en casa) con mapa muscular anatómico (vista anterior/posterior, silueta de mujer u hombre, músculos activos iluminados y etiquetados), músculos principales y de apoyo, técnica, errores comunes y consejos según tu perfil. |
+| **Rutina** | Rutina semanal recomendada según objetivo, nivel, días disponibles (2–6) y lugar (gimnasio o casa). Cada día se ajusta a la fase proyectada del ciclo (intensidad, series, descansos) o al ritmo diario en hombres; incluye días de descanso activo y mapa de músculos cubiertos. |
 | **Entrenar** | Registro de series (reps × kg) y esfuerzo (RPE). Retroalimentación: progreso vs. sesión anterior, rango de repeticiones para tu objetivo, ajuste por fase del ciclo, volumen semanal por músculo. |
 | **Comidas** | Foto con la cámara del celular, tipo de comida, calorías y proteína; meta de proteína según tu peso y consejos de nutrición por fase. |
 | **Perfil** | Sexo, situación hormonal (ciclo natural, anticonceptivo, menopausia, embarazo), edad, peso, objetivo y nivel. |
+
+**Modo nocturno** con el botón ☾ de la barra superior. El color de la app cambia según el perfil: rosa (mujer), azul (hombre) o violeta (prefiero no decir).
 
 Los datos se guardan solo en el navegador (`localStorage`). En **Perfil → Cargar datos de ejemplo** puedes ver el demo lleno.
 
@@ -44,6 +47,7 @@ js/app.js         # vistas, estado y retroalimentación
 js/data.js        # músculos, ejercicios y objetivos
 js/body.js        # mapa muscular en SVG
 js/ciclo.js       # lógica del ciclo menstrual y ritmo diario
+js/rutina.js      # generador de la rutina semanal
 manifest.json     # para instalar como app
 ```
 
@@ -52,7 +56,7 @@ manifest.json     # para instalar como app
 - [ ] Reconocimiento de comida por foto con IA (calorías y macros automáticos).
 - [ ] Cuentas de usuario y base de datos (p. ej. Supabase o Firebase) para sincronizar entre dispositivos.
 - [ ] Más ejercicios y videos/animaciones de técnica.
-- [ ] Rutinas generadas automáticamente según fase del ciclo y objetivo.
+- [ ] Marcar la rutina como completada y llevar racha semanal.
 - [ ] Registro de síntomas del ciclo (cólicos, ánimo, sueño) para personalizar más.
 - [ ] Versión nativa (React Native / Expo) para iOS y Android.
 
