@@ -1,0 +1,145 @@
+// Deportes: músculos clave, enfoque de la fuerza complementaria, sesiones típicas y prevención.
+// Las sesiones del deporte se reparten en la semana junto con 1–3 días de fuerza.
+
+export const DEPORTES = {
+  ninguno: {
+    nombre: 'Solo gimnasio / fuerza', icono: '🏋️',
+    musculos: [], enfoque: null, sesiones: [],
+    lesiones: '', prevencion: [], tip: 'Entrena fuerza con progresión: sube peso o repeticiones poco a poco cada semana.',
+  },
+  correr: {
+    nombre: 'Correr', icono: '🏃',
+    musculos: ['cuadriceps', 'isquios', 'gluteos', 'pantorrillas', 'abdomen'],
+    enfoque: ['unilateral', 'bisagra', 'gluteo', 'isquio', 'pantorrilla', 'core', 'sentadilla'],
+    sesiones: [
+      { nombre: 'Rodaje suave', intensidad: 'suave', min: 35, detalle: ['Corre a ritmo de conversación (puedes hablar en frases completas).', 'Zona 2: unas 6/10 de esfuerzo.'] },
+      { nombre: 'Intervalos', intensidad: 'alta', min: 40, detalle: ['10 min de trote suave.', '6 × 3 min rápido (8/10) con 2 min de trote entre cada uno.', '8 min de trote suave para terminar.'] },
+      { nombre: 'Tirada larga', intensidad: 'media', min: 60, detalle: ['50–70 min a ritmo cómodo.', 'Hidrátate cada 20 min si hace calor.'] },
+      { nombre: 'Tempo', intensidad: 'alta', min: 40, detalle: ['10 min suave.', '20 min a ritmo "cómodamente difícil" (7/10).', '10 min suave.'] },
+    ],
+    lesiones: 'Rodilla del corredor, fascitis plantar, tendón de Aquiles y periostitis.',
+    prevencion: ['sentadilla_bulgara', 'nordico', 'pantorrilla', 'puente_gluteo', 'plancha_lateral'],
+    tip: 'La fuerza de pierna y glúteo reduce lesiones y mejora tu economía de carrera. Sube el kilometraje máximo un 10% por semana.',
+  },
+  futbol: {
+    nombre: 'Fútbol', icono: '⚽',
+    musculos: ['cuadriceps', 'isquios', 'aductores', 'gluteos', 'pantorrillas', 'abdomen'],
+    enfoque: ['unilateral', 'isquio', 'sentadilla', 'gluteo', 'pantorrilla', 'core', 'bisagra'],
+    sesiones: [
+      { nombre: 'Partido o entrenamiento de equipo', intensidad: 'alta', min: 90, detalle: ['Calienta 15 min con movilidad y aceleraciones progresivas.', 'Hidrátate en el medio tiempo.'] },
+      { nombre: 'Velocidad y agilidad', intensidad: 'alta', min: 35, detalle: ['8 × 20 m sprint con regreso caminando.', 'Escalera o conos: 6 series de cambios de dirección.', '3 × 10 saltos laterales.'] },
+      { nombre: 'Técnica y resistencia suave', intensidad: 'media', min: 45, detalle: ['Control y pases 20 min.', '20 min de trote con balón a ritmo suave.'] },
+    ],
+    lesiones: 'Desgarros de isquiotibiales, esguinces de tobillo, ligamento cruzado anterior (LCA) y pubalgia.',
+    prevencion: ['nordico', 'sentadilla_bulgara', 'abduccion', 'pantorrilla', 'plancha_lateral'],
+    tip: 'El curl nórdico 1–2 veces por semana reduce mucho los desgarres de isquiotibiales.',
+    faseOvulatoria: 'En la fase ovulatoria cuida más la rodilla: calienta bien antes de sprints y cambios de dirección.',
+  },
+  natacion: {
+    nombre: 'Natación', icono: '🏊',
+    musculos: ['dorsales', 'hombros', 'triceps', 'pecho', 'abdomen'],
+    enfoque: ['jalon_v', 'jalon_h', 'hombro_post', 'core', 'empuje_h', 'bisagra', 'triceps'],
+    sesiones: [
+      { nombre: 'Técnica y aeróbico', intensidad: 'suave', min: 45, detalle: ['400 m de calentamiento variado.', '8 × 50 m de técnica (ejercicios de brazada).', '800 m continuos a ritmo cómodo.'] },
+      { nombre: 'Series', intensidad: 'alta', min: 50, detalle: ['400 m de calentamiento.', '10 × 100 m fuerte con 20 s de descanso.', '200 m suave.'] },
+      { nombre: 'Distancia', intensidad: 'media', min: 60, detalle: ['1500–2000 m continuos alternando estilos.', 'Enfócate en respiración bilateral.'] },
+    ],
+    lesiones: 'Hombro del nadador (pinzamiento), dolor cervical y lumbar.',
+    prevencion: ['face_pull', 'remo', 'plancha', 'dead_bug', 'elevaciones_laterales'],
+    tip: 'Fortalece la parte posterior del hombro (face pull, remo) para equilibrar tanta brazada.',
+  },
+  ciclismo: {
+    nombre: 'Ciclismo', icono: '🚴',
+    musculos: ['cuadriceps', 'gluteos', 'isquios', 'pantorrillas', 'espalda_baja'],
+    enfoque: ['sentadilla', 'bisagra', 'unilateral', 'core', 'jalon_h', 'gluteo', 'hombro_post'],
+    sesiones: [
+      { nombre: 'Rodada suave', intensidad: 'suave', min: 60, detalle: ['Cadencia 85–95 rpm, esfuerzo 5–6/10.'] },
+      { nombre: 'Intervalos en subida', intensidad: 'alta', min: 60, detalle: ['15 min suave.', '5 × 4 min fuerte (8/10) con 4 min suave entre cada uno.', '10 min suave.'] },
+      { nombre: 'Fondo largo', intensidad: 'media', min: 120, detalle: ['2 h a ritmo constante.', 'Come algo cada 45 min.'] },
+    ],
+    lesiones: 'Dolor de rodilla anterior, lumbar y cervical por la postura.',
+    prevencion: ['peso_muerto_rumano', 'sentadilla_bulgara', 'plancha', 'face_pull', 'puente_gluteo'],
+    tip: 'Fuera de la bici, trabaja la espalda y el core para aguantar mejor la postura.',
+  },
+  basquetbol: {
+    nombre: 'Básquetbol', icono: '🏀',
+    musculos: ['cuadriceps', 'gluteos', 'pantorrillas', 'hombros', 'abdomen'],
+    enfoque: ['unilateral', 'sentadilla', 'pantorrilla', 'gluteo', 'core', 'empuje_v', 'isquio'],
+    sesiones: [
+      { nombre: 'Partido o práctica', intensidad: 'alta', min: 90, detalle: ['Calienta 15 min con movilidad y saltos progresivos.'] },
+      { nombre: 'Saltos y agilidad', intensidad: 'alta', min: 30, detalle: ['4 × 6 saltos al cajón.', '6 × cambios de dirección en línea de tiro libre.', '3 × 20 s de defensa lateral.'] },
+      { nombre: 'Tiro y técnica', intensidad: 'suave', min: 45, detalle: ['100 tiros desde distintas posiciones.', 'Dribbling 15 min.'] },
+    ],
+    lesiones: 'Esguinces de tobillo, tendinitis rotuliana y LCA.',
+    prevencion: ['step_up', 'pantorrilla', 'sentadilla_bulgara', 'abduccion', 'plancha_lateral'],
+    tip: 'Aprende a aterrizar suave con rodillas alineadas: protege tobillos y rodillas.',
+    faseOvulatoria: 'En la fase ovulatoria pon especial atención a los aterrizajes y cambios de dirección.',
+  },
+  voleibol: {
+    nombre: 'Voleibol', icono: '🏐',
+    musculos: ['cuadriceps', 'gluteos', 'hombros', 'pantorrillas', 'abdomen'],
+    enfoque: ['sentadilla', 'unilateral', 'hombro_post', 'pantorrilla', 'core', 'empuje_v', 'jalon_h'],
+    sesiones: [
+      { nombre: 'Práctica o partido', intensidad: 'alta', min: 90, detalle: ['Calienta hombros con liga antes de rematar.'] },
+      { nombre: 'Saltos y desplazamientos', intensidad: 'alta', min: 30, detalle: ['5 × 5 saltos de remate.', '6 × desplazamientos laterales de red.'] },
+      { nombre: 'Técnica', intensidad: 'suave', min: 45, detalle: ['Recepción y colocación 30 min.', 'Saques 15 min.'] },
+    ],
+    lesiones: 'Hombro (manguito rotador), rodilla del saltador y tobillos.',
+    prevencion: ['face_pull', 'step_up', 'pantorrilla', 'remo', 'plancha'],
+    tip: 'Fortalece el manguito rotador y la espalda alta para rematar sin dolor.',
+  },
+  tenis: {
+    nombre: 'Tenis / Pádel', icono: '🎾',
+    musculos: ['hombros', 'antebrazos', 'oblicuos', 'cuadriceps', 'gluteos'],
+    enfoque: ['unilateral', 'core', 'hombro_post', 'jalon_h', 'sentadilla', 'gluteo', 'biceps'],
+    sesiones: [
+      { nombre: 'Partido', intensidad: 'alta', min: 75, detalle: ['Calienta con peloteo suave y movilidad de hombro.'] },
+      { nombre: 'Técnica de golpes', intensidad: 'media', min: 60, detalle: ['Drive y revés 30 min.', 'Saque 15 min.', 'Volea 15 min.'] },
+      { nombre: 'Desplazamientos', intensidad: 'alta', min: 30, detalle: ['8 × ejercicios de "estrella" (ir y volver a 4 conos).', '3 × 30 s de pasos laterales.'] },
+    ],
+    lesiones: 'Codo de tenista, hombro y espalda baja por la rotación.',
+    prevencion: ['pallof', 'face_pull', 'curl_martillo', 'zancada', 'plancha_lateral'],
+    tip: 'Trabaja la antirotación del core (Pallof) y el antebrazo para proteger codo y espalda.',
+  },
+  yoga: {
+    nombre: 'Yoga / Pilates', icono: '🧘',
+    musculos: ['abdomen', 'oblicuos', 'gluteos', 'espalda_baja', 'hombros'],
+    enfoque: ['sentadilla', 'jalon_v', 'empuje_h', 'bisagra', 'jalon_h', 'gluteo', 'core'],
+    sesiones: [
+      { nombre: 'Clase de flujo (vinyasa / pilates)', intensidad: 'media', min: 60, detalle: ['Clase completa a tu nivel.'] },
+      { nombre: 'Yoga restaurativo / movilidad', intensidad: 'suave', min: 45, detalle: ['Posturas sostenidas y respiración.'] },
+      { nombre: 'Core y equilibrio', intensidad: 'media', min: 40, detalle: ['Secuencia de pilates mat enfocada en abdomen y glúteo.'] },
+    ],
+    lesiones: 'Muñecas, hombros y espalda baja por sobreestirar.',
+    prevencion: ['remo', 'face_pull', 'dead_bug', 'puente_gluteo', 'lagartijas'],
+    tip: 'Agregar fuerza con peso complementa tu flexibilidad y protege las articulaciones.',
+  },
+  crossfit: {
+    nombre: 'CrossFit / Funcional', icono: '🔥',
+    musculos: ['cuadriceps', 'gluteos', 'hombros', 'dorsales', 'abdomen'],
+    enfoque: ['sentadilla', 'bisagra', 'empuje_v', 'jalon_v', 'core', 'unilateral', 'hombro_post'],
+    sesiones: [
+      { nombre: 'WOD (entrenamiento del día)', intensidad: 'alta', min: 60, detalle: ['Calentamiento + técnica + WOD + enfriamiento.'] },
+      { nombre: 'Metcon corto', intensidad: 'alta', min: 30, detalle: ['AMRAP 15 min: 10 sentadillas, 10 lagartijas, 10 remo, 200 m trote.'] },
+      { nombre: 'Aeróbico suave', intensidad: 'suave', min: 40, detalle: ['Remo o bici a esfuerzo 5–6/10.'] },
+    ],
+    lesiones: 'Hombro, espalda baja y rodillas por técnica en fatiga.',
+    prevencion: ['face_pull', 'dead_bug', 'peso_muerto_rumano', 'sentadilla', 'plancha_lateral'],
+    tip: 'Prioriza la técnica sobre la velocidad, sobre todo con cargas altas y cansancio.',
+  },
+  boxeo: {
+    nombre: 'Box / Artes marciales', icono: '🥊',
+    musculos: ['hombros', 'oblicuos', 'abdomen', 'pantorrillas', 'triceps'],
+    enfoque: ['core', 'empuje_h', 'jalon_h', 'unilateral', 'hombro_post', 'sentadilla', 'pantorrilla'],
+    sesiones: [
+      { nombre: 'Clase de técnica', intensidad: 'media', min: 60, detalle: ['Sombra, costal y trabajo de pies.'] },
+      { nombre: 'Rounds de costal', intensidad: 'alta', min: 40, detalle: ['8 rounds de 3 min con 1 min de descanso.'] },
+      { nombre: 'Cardio y saltar cuerda', intensidad: 'media', min: 30, detalle: ['10 × 2 min de cuerda con 30 s de descanso.'] },
+    ],
+    lesiones: 'Muñecas, hombros y cuello.',
+    prevencion: ['pallof', 'face_pull', 'remo', 'plancha_lateral', 'pantorrilla'],
+    tip: 'La rotación del golpe nace en la cadera: fortalece core y glúteo, no solo brazos.',
+  },
+};
+
+export const ORDEN_DEPORTES = ['ninguno', 'correr', 'futbol', 'natacion', 'ciclismo', 'basquetbol', 'voleibol', 'tenis', 'yoga', 'crossfit', 'boxeo'];
